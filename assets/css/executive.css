@@ -96,101 +96,24 @@ body {
   color: var(--cc-navy);
 }
 
-/* Banner del grupo: fondo de mapa limpio. Los logos ya no van dentro de la
-   foto (se cortaban en pantallas angostas): estan en la franja .group-band
-   que sigue al carrusel y se arma con las imagenes reales de las empresas.
-   La regla apunta al archivo subido en el admin; si se reemplaza, deja de
-   aplicar y el banner usa la imagen que se haya subido. */
+/* Banner del grupo (logos reales de las empresas dentro de la imagen subida
+   en el admin): capa muy suave arriba para que los logos se vean con sus
+   colores. En pantallas angostas la imagen se muestra completa, arriba, para
+   que no se corten los logos. Si el banner se reemplaza en el admin, el
+   archivo cambia de nombre y estas reglas dejan de aplicar. */
 .hero .carousel-item:has(img[src*="20261212052558"]) {
-  background: #2a2140 url("../img/fondo-mapa-grupo.jpg") center / cover no-repeat;
-}
-
-.hero .carousel-item img[src*="20261212052558"] {
-  opacity: 0;
+  background: #2a2140;
 }
 
 .hero .carousel-item:has(img[src*="20261212052558"])::before {
-  background: linear-gradient(180deg, rgba(8, 20, 36, 0.55) 0%, rgba(8, 20, 36, 0.72) 55%, rgba(8, 20, 36, 0.88) 100%);
-}
-
-/* ---------- Franja del grupo (logos de las empresas) ---------- */
-.group-band {
-  background: #fff;
-  border-bottom: 1px solid var(--cc-line);
-  padding: 34px 0 40px;
-}
-
-.group-band .container {
-  max-width: 1320px;
-}
-
-.group-band-title {
-  text-align: center;
-  font-family: var(--nav-font, "Poppins", sans-serif);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #6b7280;
-  margin: 0 0 24px;
-}
-
-.group-band-title b {
-  color: var(--accent-color);
-  font-weight: 700;
-}
-
-.group-band-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-
-.group-band-list li {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 132px;
-}
-
-.group-band-list a {
-  display: block;
-  border: 1px solid var(--cc-line);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.05);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.group-band-list a:hover {
-  transform: translateY(-3px);
-  border-color: #cfd5dd;
-  box-shadow: 0 10px 24px rgba(15, 31, 51, 0.14);
-}
-
-.group-band-list img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  object-fit: cover;
+  background: linear-gradient(180deg, rgba(8, 20, 36, 0.05) 0%, rgba(8, 20, 36, 0.08) 28%, rgba(8, 20, 36, 0.70) 48%, rgba(8, 20, 36, 0.80) 100%);
 }
 
 @media (max-width: 991px) {
-  .group-band-list {
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding: 0 20px 12px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .group-band-list li {
-    flex: 0 0 120px;
-    scroll-snap-align: start;
+  .hero .carousel-item img[src*="20261212052558"] {
+    height: auto;
+    inset: 88px 0 auto 0;
+    object-fit: contain;
   }
 }
 
