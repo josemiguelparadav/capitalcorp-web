@@ -96,15 +96,12 @@ body {
   color: var(--cc-navy);
 }
 
-/* Banner con logos incrustados en la imagen (nombres deformados y texto
-   que choca con el titulo): se reemplaza por un fondo limpio. Los logos
-   reales se muestran, nitidos, en la seccion de empresas. */
-.hero .carousel-item:has(img[src*="20260108060109"]) {
-  background: radial-gradient(ellipse at 70% 20%, #1f3b5e 0%, #0f1f33 55%, #081424 100%);
-}
-
-.hero .carousel-item img[src*="20260108060109"] {
-  opacity: 0;
+/* Banner del grupo (logos de las empresas en la franja superior): capa
+   mas suave arriba para que los logos se vean con sus colores. Apunta al
+   archivo subido en el admin; si se reemplaza, esta regla deja de aplicar
+   y el banner vuelve a la capa oscura normal. */
+.hero .carousel-item:has(img[src*="20261212052558"])::before {
+  background: linear-gradient(180deg, rgba(8, 20, 36, 0.05) 0%, rgba(8, 20, 36, 0.08) 28%, rgba(8, 20, 36, 0.70) 48%, rgba(8, 20, 36, 0.80) 100%);
 }
 
 /* ---------- Titulos de seccion ---------- */
