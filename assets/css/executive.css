@@ -1,0 +1,250 @@
+/* ==========================================================
+   CapitalCorp Holdings - Capa de estilo ejecutivo
+   Se carga DESPUES de main.css. No cambia el contenido ni la
+   base de datos: solo la presentacion. Para revertir, quitar
+   el <link> de executive.css en index.php.
+   ========================================================== */
+
+:root {
+  --cc-navy: #0f1f33;
+  --cc-navy-deep: #081424;
+  --cc-line: #e3e7ec;
+  --cc-muted: #5b6472;
+  --heading-color: #0f1f33;
+  --default-color: #4b5563;
+  --nav-hover-color: var(--accent-color);
+  --nav-dropdown-hover-color: var(--accent-color);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Encabezado y menu ---------- */
+.scrolled .header {
+  --background-color: rgba(8, 20, 36, 0.96);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 1200px) {
+  .navmenu a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  /* "Sistema" como boton de acceso */
+  .navmenu > ul > li:last-child > a {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 2px;
+    padding: 9px 20px;
+    margin-left: 8px;
+    transition: all 0.25s ease;
+  }
+
+  .navmenu > ul > li:last-child > a:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero .carousel-item::before {
+  background: linear-gradient(180deg, rgba(8, 20, 36, 0.80) 0%, rgba(8, 20, 36, 0.62) 50%, rgba(8, 20, 36, 0.84) 100%);
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: clamp(30px, 4.2vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.hero h2::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--accent-color);
+  margin: 0 auto 24px;
+}
+
+.hero .carousel-container p {
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero .btn-get-started {
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px 36px;
+  margin-top: 18px;
+}
+
+.hero .btn-get-started:hover {
+  background: #fff;
+  color: var(--cc-navy);
+}
+
+/* Banner con logos incrustados en la imagen (nombres deformados y texto
+   que choca con el titulo): se reemplaza por un fondo limpio. Los logos
+   reales se muestran, nitidos, en la seccion de empresas. */
+.hero .carousel-item:has(img[src*="20260108060109"]) {
+  background: radial-gradient(ellipse at 70% 20%, #1f3b5e 0%, #0f1f33 55%, #081424 100%);
+}
+
+.hero .carousel-item img[src*="20260108060109"] {
+  opacity: 0;
+}
+
+/* ---------- Titulos de seccion ---------- */
+.section {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.section-title {
+  padding-bottom: 52px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 22px;
+  margin-bottom: 20px;
+}
+
+.section-title h2::before {
+  display: none;
+}
+
+.section-title h2::after {
+  width: 56px;
+  height: 3px;
+}
+
+.section-title p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--cc-muted);
+}
+
+.dark-background .section-title p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- Empresas ---------- */
+.portfolio .portfolio-filters {
+  margin-bottom: 36px;
+}
+
+.portfolio .portfolio-filters li {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  padding: 10px 4px;
+  margin: 0 14px 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.portfolio .portfolio-filters li:first-child {
+  margin-left: 14px;
+}
+
+.portfolio .portfolio-filters li:last-child {
+  margin-right: 14px;
+}
+
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  color: var(--cc-navy);
+  border-bottom-color: var(--accent-color);
+}
+
+/* Tarjeta uniforme: mismo formato para todos los logos, nombre siempre visible */
+.portfolio .portfolio-item > a:first-child {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--cc-line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.portfolio .portfolio-item > a:first-child:hover {
+  transform: translateY(-4px);
+  border-color: #cfd5dd;
+  box-shadow: 0 16px 36px rgba(15, 31, 51, 0.13);
+}
+
+.portfolio .portfolio-item > a:first-child img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  background: #f1f3f6;
+}
+
+.portfolio .portfolio-item .portfolio-info {
+  position: static;
+  opacity: 1;
+  background: #fff;
+  border-top: 3px solid var(--accent-color);
+  padding: 18px 20px 20px;
+  min-height: 112px;
+}
+
+.portfolio .portfolio-item:hover .portfolio-info {
+  bottom: auto;
+}
+
+.portfolio .portfolio-item .portfolio-info h4 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cc-navy);
+  padding: 0;
+  margin: 0 0 6px;
+}
+
+.portfolio .portfolio-item .portfolio-info p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cc-muted);
+  padding: 0;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Contacto ---------- */
+.call-to-action .info-item h3 {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Pie de pagina ---------- */
+.footer h4 {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
