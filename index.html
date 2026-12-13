@@ -20,7 +20,7 @@
 <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet"/>
 <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet"/>
 
-<link href="assets/css/main.css" rel="stylesheet"/><link href="assets/css/executive.css?v=7" rel="stylesheet"/><style>:root { --accent-color: #e92b16; --background-color: #f7f7f8; } .light-background { --background-color: #f2f2f2; }</style>
+<link href="assets/css/main.css" rel="stylesheet"/><link href="assets/css/executive.css?v=8" rel="stylesheet"/><style>:root { --accent-color: #e92b16; --background-color: #f7f7f8; } .light-background { --background-color: #f2f2f2; }</style>
 </head>
 <body class="index-page">
 <header class="header d-flex align-items-center fixed-top" id="header">
@@ -39,7 +39,7 @@
 
 
 <li><a href="#call-to-action">Contacto</a></li>
-<li><a href="https://admin.capitalcorp-holdings.com/" target="_blank" rel="noopener noreferrer">Sistema</a></li>
+<li class="sistema-menu"><button type="button" class="sistema-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="sistema-pop">Sistema</button><div id="sistema-pop" class="sistema-pop" hidden><img class="sistema-pulse" src="img/icono.png" alt="CapitalCorp"><a href="https://admin.capitalcorp-holdings.com/" target="_blank" rel="noopener noreferrer">Sistema</a><a href="https://calisteniabolivia-srl.github.io/" target="_blank" rel="noopener noreferrer">Centro de comando</a></div></li>
 </ul>
 <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
 </nav>
@@ -423,4 +423,4 @@
 <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
 <script src="assets/js/main.js"></script>
-</body></html>
+<script>(function(){var b=document.querySelector(".sistema-toggle"),p=document.getElementById("sistema-pop");if(!b||!p)return;function set(o){p.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false")}b.addEventListener("click",function(e){e.stopPropagation();set(p.hidden)});document.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();</script></body></html>
